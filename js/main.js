@@ -389,7 +389,7 @@
   /* ---------- PROJECT WINDOWS ---------- */
   function openM(slug) {
     var d = document.getElementById('m-' + slug); if (!d || d.open) return;
-    d.showModal(); raiseCursor(); document.body.classList.add('lock');
+    d.showModal(); document.body.classList.add('lock');
     $$('iframe[data-src]', d).forEach(function (f) { f.src = f.dataset.src; });
     history.replaceState(null, '', '#' + slug);
   }
@@ -410,7 +410,7 @@
     var im = list[cur]; lbImg.src = im.currentSrc || im.src; lbImg.alt = im.alt;
     lbCount.textContent = (cur + 1) + ' / ' + list.length;
   }
-  function openLB(imgs, i) { list = imgs; cur = Math.max(0, i); showLB(); lb.showModal(); raiseCursor(); }
+  function openLB(imgs, i) { list = imgs; cur = Math.max(0, i); showLB(); lb.showModal(); }
   function step(n) { cur = (cur + n + list.length) % list.length; showLB(); }
   $('.prev', lb).addEventListener('click', function () { step(-1); });
   $('.next', lb).addEventListener('click', function () { step(1); });
@@ -419,52 +419,6 @@
     if (e.key === 'ArrowLeft') step(-1);
     else if (e.key === 'ArrowRight') step(1);
   });
-
-  /* ---------- CUSTOM CURSOR ---------- */
-  var curDot, curRing;
-  // keeps the cursor above open dialogs (they live in the browser's top layer)
-  function raiseCursor() {
-    [curRing, curDot].forEach(function (n) {
-      if (n && n.showPopover) { try { n.hidePopover(); n.showPopover(); } catch (e) {} }
-    });
-  }
-  if (!reduce && matchMedia('(hover: hover) and (pointer: fine)').matches) (function () {
-    curDot = el('div', 'cur-dot'); curRing = el('div', 'cur-ring');
-    var curLabel = el('span'); curRing.appendChild(curLabel);
-    [curDot, curRing].forEach(function (n) {
-      n.setAttribute('aria-hidden', 'true'); n.setAttribute('popover', 'manual'); document.body.appendChild(n);
-    });
-    raiseCursor();
-
-    var seen = false;
-    function vis(v) { curDot.classList.toggle('on', v); curRing.classList.toggle('on', v); }
-    function put(n, px, py) { n.style.transform = 'translate3d(' + px + 'px,' + py + 'px,0) translate(-50%,-50%)'; }
-
-    document.addEventListener('pointermove', function (e) {
-      if (!seen) { seen = true; vis(true); }
-      put(curDot, e.clientX, e.clientY);
-      put(curRing, e.clientX, e.clientY);
-    }, { passive: true });
-
-    document.addEventListener('pointerover', function (e) {
-      var t = e.target; if (!t || !t.closest) return;
-      var onFrame = t.tagName === 'IFRAME';
-      var lab = t.closest('[data-cursor]');
-      var lnk = t.closest('a,button,summary,[role="button"],[data-open]');
-      curRing.classList.toggle('label', !!lab && !onFrame);
-      curRing.classList.toggle('link', !lab && !!lnk);
-      curDot.classList.toggle('hide', !!lab || onFrame);
-      curDot.classList.toggle('hide-link', curRing.classList.contains('link'));
-      curRing.classList.toggle('off', onFrame);
-      if (lab) curLabel.textContent = lab.getAttribute('data-cursor');
-    });
-    document.addEventListener('pointerdown', function () { curRing.classList.add('down'); });
-    document.addEventListener('pointerup', function () { curRing.classList.remove('down'); });
-    document.documentElement.addEventListener('mouseleave', function () { vis(false); });
-    document.documentElement.addEventListener('mouseenter', function () { if (seen) vis(true); });
-
-    document.documentElement.classList.add('has-cursor');
-  })();
 
   /* ---------- ACTIVE NAV LINK ---------- */
   var links = $$('.top nav a'), secs = links.map(function (a) { return $(a.getAttribute('href')); });

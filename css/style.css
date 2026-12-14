@@ -221,21 +221,12 @@ section{margin-bottom:7.5rem}
 .contact p{color:var(--muted)}
 footer{border-top:1px solid var(--line);text-align:center;color:var(--muted);font-size:.9rem;padding:2rem 0}
 
-/* custom cursor (fine pointers only; JS adds .has-cursor) */
-html.has-cursor,html.has-cursor *{cursor:none!important}
-.cur-dot,.cur-ring{position:fixed;inset:0 auto auto 0;margin:0;padding:0;overflow:visible;pointer-events:none;z-index:9999;opacity:0;
-  transition:opacity .25s,width .3s cubic-bezier(.2,.8,.2,1),height .3s cubic-bezier(.2,.8,.2,1),background .25s,border-color .25s}
-.cur-dot.on,.cur-ring.on{opacity:1}
-.cur-dot{width:6px;height:6px;border:0;border-radius:50%;background:var(--accent);box-shadow:0 0 0 1px rgba(6,10,20,.6)}
-.cur-dot.hide{opacity:0}
-.cur-ring{width:26px;height:26px;border:2px solid var(--accent);border-radius:50%;background:transparent;box-shadow:0 0 0 1px rgba(6,10,20,.5);display:grid;place-items:center}
-.cur-ring span{font:700 .72rem var(--display);color:var(--accent-ink);opacity:0;transition:opacity .2s}
-.cur-ring.link{width:18px;height:18px;background:var(--accent);border-color:var(--ink);box-shadow:0 0 0 3px rgba(91,155,255,.35),0 0 18px 2px rgba(91,155,255,.55)}
-.cur-dot.hide-link{opacity:0}
-.cur-ring.label{width:56px;height:56px;background:var(--accent)}
-.cur-ring.label span{opacity:1}
-.cur-ring.down{width:12px;height:12px}
-.cur-ring.off.on{opacity:0}
+/* cursor propio como cursor del sistema: sin retraso */
+@media(hover:hover) and (pointer:fine){
+  html,dialog{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2732%27%20height%3D%2732%27%3E%3Ccircle%20cx%3D%2716%27%20cy%3D%2716%27%20r%3D%2712%27%20fill%3D%27none%27%20stroke%3D%27%23060a14%27%20stroke-opacity%3D%27.6%27%20stroke-width%3D%274%27/%3E%3Ccircle%20cx%3D%2716%27%20cy%3D%2716%27%20r%3D%2712%27%20fill%3D%27none%27%20stroke%3D%27%235b9bff%27%20stroke-width%3D%272%27/%3E%3Ccircle%20cx%3D%2716%27%20cy%3D%2716%27%20r%3D%273%27%20fill%3D%27%235b9bff%27%20stroke%3D%27%23060a14%27%20stroke-opacity%3D%27.6%27/%3E%3C/svg%3E") 16 16,auto}
+  a,button,summary,[role="button"],[data-open],[data-open] *,a *,button *{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2732%27%20height%3D%2732%27%3E%3Ccircle%20cx%3D%2716%27%20cy%3D%2716%27%20r%3D%2712%27%20fill%3D%27%235b9bff%27%20fill-opacity%3D%27.35%27/%3E%3Ccircle%20cx%3D%2716%27%20cy%3D%2716%27%20r%3D%278%27%20fill%3D%27%235b9bff%27%20stroke%3D%27%23e8ecf3%27%20stroke-width%3D%272%27/%3E%3C/svg%3E") 16 16,pointer}
+  .stage,.stage *{cursor:zoom-in}
+}
 
 /* reveal (JS only) */
 .js .reveal,.js .sec-title{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--d,0)*90ms)}
@@ -279,11 +270,10 @@ html.has-cursor,html.has-cursor *{cursor:none!important}
 /* hover video preview inside project cards */
 .cover iframe.preview{position:absolute;top:50%;left:50%;width:max(100%,calc(230px*16/9));aspect-ratio:16/9;height:auto;transform:translate(-50%,-50%);border:0;pointer-events:none;opacity:0;transition:opacity .25s}
 .cover iframe.preview.on{opacity:1}
-/* hover de tarjetas: usa `translate` para no chocar con el transform de .reveal */
-.js .proj.reveal{transition:opacity .8s cubic-bezier(.2,.7,.2,1) calc(var(--d,0)*90ms),transform .8s cubic-bezier(.2,.7,.2,1) calc(var(--d,0)*90ms),
-  translate .45s cubic-bezier(.3,1.5,.5,1),scale .15s ease-out,box-shadow .35s ease,border-color .2s ease}
-.proj:hover{transform:none;translate:0 -8px}
-.js .proj.reveal:active{scale:.985}
-/* el vídeo entra cuando ya está reproduciendo, sin parpadeo */
-.cover iframe.preview.on{transition:opacity .45s ease .5s}
+/* hover de tarjetas: respuesta inmediata */
+.js .proj.reveal{transition:opacity .35s ease-out,transform .35s ease-out,translate .14s ease-out,box-shadow .14s ease-out,border-color .1s}
+.proj:hover{transform:none;translate:0 -6px}
+.proj .cover img,.proj::after{transition-duration:.25s}
+.proj .tag{transition-duration:.14s;transition-delay:0s!important}
+.cover iframe.preview.on{transition:opacity .2s}
 @media(prefers-reduced-motion:reduce){.proj:hover{translate:none}}
