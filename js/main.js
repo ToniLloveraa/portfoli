@@ -54,6 +54,7 @@
     {
       slug: 'estik', title: 'Estik',
       cover: [[IMG + 'estik.png']],
+      award: ['Nominee: Most Creative Game', 'Premis Ludi 2026 · 3Cat'],
       card: 'Action and skill video game inspired by field hockey: guide the ball to the goal while overcoming obstacles.',
       tags: ['Action', 'Skill', 'Premis Ludi 2026'],
       video: yt('aGGM1yTLy6A'),
