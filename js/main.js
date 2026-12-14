@@ -436,14 +436,14 @@
     });
     raiseCursor();
 
-    var x = -100, y = -100, rx = -100, ry = -100, seen = false;
+    var seen = false;
     function vis(v) { curDot.classList.toggle('on', v); curRing.classList.toggle('on', v); }
     function put(n, px, py) { n.style.transform = 'translate3d(' + px + 'px,' + py + 'px,0) translate(-50%,-50%)'; }
 
     document.addEventListener('pointermove', function (e) {
-      x = e.clientX; y = e.clientY;
-      if (!seen) { seen = true; rx = x; ry = y; vis(true); }
-      put(curDot, x, y);
+      if (!seen) { seen = true; vis(true); }
+      put(curDot, e.clientX, e.clientY);
+      put(curRing, e.clientX, e.clientY);
     }, { passive: true });
 
     document.addEventListener('pointerover', function (e) {
@@ -462,12 +462,6 @@
     document.addEventListener('pointerup', function () { curRing.classList.remove('down'); });
     document.documentElement.addEventListener('mouseleave', function () { vis(false); });
     document.documentElement.addEventListener('mouseenter', function () { if (seen) vis(true); });
-
-    (function loop() {
-      rx += (x - rx) * 0.18; ry += (y - ry) * 0.18;
-      put(curRing, rx, ry);
-      requestAnimationFrame(loop);
-    })();
 
     document.documentElement.classList.add('has-cursor');
   })();
