@@ -17,6 +17,7 @@
   var LG = {
     socialpoint: ['Socialpoint', ['socialpoint.png', 'socialpoint.svg', 'socialpoint.webp', 'socialpoint.jpg']],
     indiedevday: ['IndieDevDay', ['IndieDevDay.jpg', 'IndieDevDay.png', 'IndieDevDay.webp', 'IndieDevDay.svg']],
+    premisludi: ['Premis Ludi', ['premis-ludi.png', 'premis-ludi.svg', 'premis-ludi.webp', 'premis-ludi.jpg']],
     gamejam: ['9th Gran CITM Game Jam', ['gran-citm-gamejam.png', 'gran-citm-gamejam.svg', 'gran-citm-gamejam.webp', 'gran-citm-gamejam.jpg']]
   };
   function logoEls(keys, cls) {
@@ -54,7 +55,7 @@
     {
       slug: 'estik', title: 'Estik',
       cover: [[IMG + 'estik.png']],
-      award: ['Nominee: Most Creative Game', 'Premis Ludi 2026 · 3Cat'],
+      award: ['Nominee: Most Creative Game', 'Premis Ludi 2026 · 3Cat', ['premisludi']],
       card: 'Action and skill video game inspired by field hockey: guide the ball to the goal while overcoming obstacles.',
       tags: ['Action', 'Skill', 'Premis Ludi 2026'],
       video: yt('aGGM1yTLy6A'),
